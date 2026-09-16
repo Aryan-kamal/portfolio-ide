@@ -1,0 +1,143 @@
+/* Design tokens.
+   Four colours per theme. Everything else in the
+   portfolio is one of these three mixed down with transparency, which is why
+   the whole site reads as one surface. */
+
+:root {
+  --pf-bg: #21252b;
+  --pf-ink: #c8ced9;
+  --pf-acc: #61afef;
+  --pf-shade: #000000;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-code: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+}
+
+[data-theme='light'] {
+  --pf-bg: #fdfbf6;
+  --pf-ink: #2b3038;
+  --pf-acc: #1f6feb;
+  --pf-shade: #3a3a35;
+}
+
+/* The single ink ramp. Every muted tone on the site is one of these: never a
+   new hex, never a hand-rolled color-mix at the call site. */
+:root {
+  --ink-2_5: color-mix(in srgb, var(--pf-ink) 2.5%, transparent);
+  --ink-3: color-mix(in srgb, var(--pf-ink) 3%, transparent);
+  --ink-4: color-mix(in srgb, var(--pf-ink) 4%, transparent);
+  --ink-6: color-mix(in srgb, var(--pf-ink) 6%, transparent);
+  --ink-7: color-mix(in srgb, var(--pf-ink) 7%, transparent);
+  --ink-8: color-mix(in srgb, var(--pf-ink) 8%, transparent);
+  --ink-9: color-mix(in srgb, var(--pf-ink) 9%, transparent);
+  --ink-10: color-mix(in srgb, var(--pf-ink) 10%, transparent);
+  --ink-11: color-mix(in srgb, var(--pf-ink) 11%, transparent);
+  --ink-12: color-mix(in srgb, var(--pf-ink) 12%, transparent);
+  --ink-14: color-mix(in srgb, var(--pf-ink) 14%, transparent);
+  --ink-16: color-mix(in srgb, var(--pf-ink) 16%, transparent);
+  --ink-18: color-mix(in srgb, var(--pf-ink) 18%, transparent);
+  --ink-24: color-mix(in srgb, var(--pf-ink) 24%, transparent);
+  --ink-32: color-mix(in srgb, var(--pf-ink) 32%, transparent);
+  --ink-34: color-mix(in srgb, var(--pf-ink) 34%, transparent);
+  --ink-38: color-mix(in srgb, var(--pf-ink) 38%, transparent);
+  --ink-40: color-mix(in srgb, var(--pf-ink) 40%, transparent);
+  --ink-42: color-mix(in srgb, var(--pf-ink) 42%, transparent);
+  --ink-45: color-mix(in srgb, var(--pf-ink) 45%, transparent);
+  --ink-48: color-mix(in srgb, var(--pf-ink) 48%, transparent);
+  --ink-50: color-mix(in srgb, var(--pf-ink) 50%, transparent);
+  --ink-52: color-mix(in srgb, var(--pf-ink) 52%, transparent);
+  --ink-55: color-mix(in srgb, var(--pf-ink) 55%, transparent);
+  --ink-58: color-mix(in srgb, var(--pf-ink) 58%, transparent);
+  --ink-60: color-mix(in srgb, var(--pf-ink) 60%, transparent);
+  --ink-62: color-mix(in srgb, var(--pf-ink) 62%, transparent);
+  --ink-68: color-mix(in srgb, var(--pf-ink) 68%, transparent);
+  --ink-70: color-mix(in srgb, var(--pf-ink) 70%, transparent);
+  --ink-72: color-mix(in srgb, var(--pf-ink) 72%, transparent);
+  --ink-78: color-mix(in srgb, var(--pf-ink) 78%, transparent);
+  --ink-80: color-mix(in srgb, var(--pf-ink) 80%, transparent);
+  --ink-82: color-mix(in srgb, var(--pf-ink) 82%, transparent);
+  --ink-84: color-mix(in srgb, var(--pf-ink) 84%, transparent);
+  --ink-85: color-mix(in srgb, var(--pf-ink) 85%, transparent);
+
+  --acc-10: color-mix(in srgb, var(--pf-acc) 10%, transparent);
+  --acc-45: color-mix(in srgb, var(--pf-acc) 45%, transparent);
+  --acc-55: color-mix(in srgb, var(--pf-acc) 55%, transparent);
+  --acc-60: color-mix(in srgb, var(--pf-acc) 60%, transparent);
+  --acc-70: color-mix(in srgb, var(--pf-acc) 70%, transparent);
+
+  --scrim: color-mix(in srgb, var(--pf-shade) 42%, transparent);
+  --scrim-strong: color-mix(in srgb, var(--pf-shade) 45%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pf-bg);
+  color: var(--pf-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons carry page content all over this site (tree rows, tabs, cards,
+   pager). Without this they inherit the UA's `buttontext`, which is black,
+   invisible on the dark theme wherever a child doesn't set its own colour. */
+button {
+  color: inherit;
+  font-family: inherit;
+}
+
+a {
+  color: var(--pf-acc);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--pf-acc) 30%, transparent);
+}
+
+/* Editor-style scrollbars: thin, inked, no track. */
+.pf-scroll::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+.pf-scroll::-webkit-scrollbar-thumb {
+  background: var(--ink-14);
+}
+
+.pf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-14) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc-70);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

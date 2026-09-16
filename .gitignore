@@ -1,0 +1,13 @@
+# build output
+node_modules/
+dist/
+coverage/
+
+# secrets: these never leave my machine
+.env
+.env.local
+
+# noise
+*.log
+.DS_Store
+.vscode/settings.json

@@ -1,0 +1,759 @@
+/* Page content primitives.
+   Every one of the 13 file-views composes these and only these. If a page
+   needs a look that isn't here, the right move is to add it here, not to
+   style in place. That is what keeps the portfolio consistent. */
+
+/* ─── Headings & prose ───────────────────────────────────────────────────── */
+
+.h1 {
+  margin: 14px 0 0;
+  font: 600 34px/1.15 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.h1--home {
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* Source files (index.css, package.json, .gitignore) title in mono. */
+.h1--code {
+  font: 600 29px/1.25 var(--font-code);
+  letter-spacing: -0.01em;
+}
+
+.h2 {
+  margin: 0;
+  font: 600 19px/1.3 var(--font-sans);
+}
+
+.section {
+  margin-top: 44px;
+}
+
+.section__head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink-11);
+}
+
+.section__body {
+  margin-top: 18px;
+}
+
+.lead {
+  margin: 16px 0 0;
+  font-size: 16.5px;
+  color: var(--ink-80);
+  text-wrap: pretty;
+}
+
+.p {
+  margin: 14px 0 0;
+  font-size: 16.5px;
+  color: var(--ink-82);
+  text-wrap: pretty;
+}
+
+.p--muted {
+  font-size: 15px;
+  color: var(--ink-60);
+}
+
+.rule {
+  margin-top: 28px;
+  height: 1px;
+  background: var(--ink-11);
+}
+
+.bullets {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--ink-78);
+  font-size: 15px;
+}
+
+.bullets li + li {
+  margin-top: 7px;
+}
+
+.bullets--roomy {
+  margin-top: 18px;
+}
+
+.bullets--roomy li + li {
+  margin-top: 9px;
+}
+
+/* ─── Definition rows, the workhorse ─────────────────────────────────────── */
+/* label column + body, hairline between. Used by skills, achievements,
+   contact, education and the data-structures table. One pattern, four pages. */
+
+.defs {
+  display: flex;
+  flex-direction: column;
+}
+
+.def {
+  display: grid;
+  grid-template-columns: var(--def-label, 150px) 1fr;
+  gap: 24px;
+  padding: 15px 2px;
+  border-top: 1px solid var(--ink-11);
+}
+
+.defs > .def:last-child {
+  border-bottom: 1px solid var(--ink-11);
+}
+
+.def--tall {
+  padding: 20px 2px;
+}
+
+.def--wide {
+  --def-label: 200px;
+}
+
+.def--narrow {
+  --def-label: 110px;
+  gap: 20px;
+  padding: 13px 2px;
+}
+
+.def__key {
+  font: 400 13.5px/1.7 var(--font-mono);
+  color: var(--ink-45);
+}
+
+.def__key--accent {
+  color: var(--pf-acc);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.def__key--strong {
+  font: 500 14.5px/1.4 var(--font-sans);
+  color: var(--pf-ink);
+}
+
+.def__val {
+  font-size: 15.5px;
+  color: var(--ink-85);
+}
+
+.def__val--mono {
+  font: 400 14.5px/1.85 var(--font-mono);
+  color: var(--ink-72);
+}
+
+.def__sub {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--ink-60);
+}
+
+@media (max-width: 560px) {
+  .def {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* ─── Link-style navigation rows (home "Where to go") ────────────────────── */
+
+.navrows {
+  display: flex;
+  flex-direction: column;
+}
+
+.navrow {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  padding: 11px 2px;
+  border: 0;
+  border-top: 1px solid var(--ink-11);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.navrows > .navrow:last-child {
+  border-bottom: 1px solid var(--ink-11);
+}
+
+.navrow:hover {
+  background: var(--ink-4);
+  text-decoration: none;
+}
+
+.navrow__file {
+  min-width: 172px;
+  font: 400 15px/1.5 var(--font-code);
+  color: var(--pf-acc);
+}
+
+.navrow__hint {
+  font: 400 14px/1.5 var(--font-mono);
+  color: var(--ink-52);
+}
+
+@media (max-width: 560px) {
+  .navrow {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .navrow__file {
+    min-width: 0;
+  }
+}
+
+/* ─── Callout ────────────────────────────────────────────────────────────── */
+
+.callout {
+  margin-top: 26px;
+  border: 1px solid var(--ink-11);
+  border-left: 2px solid var(--pf-acc);
+  padding: 15px 18px;
+  background: var(--ink-2_5);
+}
+
+.callout__label {
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--pf-acc);
+}
+
+.callout__body {
+  margin-top: 8px;
+  color: var(--ink-82);
+}
+
+/* ─── Grid of small cards (What I do) ────────────────────────────────────── */
+/* 1px gap over an inked background gives hairline dividers with no borders. */
+
+.cells {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--ink-11);
+  border: 1px solid var(--ink-11);
+}
+
+.cell {
+  background: var(--pf-bg);
+  padding: 18px 20px;
+}
+
+.cell__title {
+  font: 500 14.5px/1.3 var(--font-sans);
+}
+
+.cell__body {
+  margin-top: 7px;
+  font-size: 14px;
+  color: var(--ink-60);
+}
+
+/* ─── Timeline (experience) ──────────────────────────────────────────────── */
+
+.timeline {
+  margin-top: 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.timeline__spine {
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--ink-14);
+}
+
+.entry {
+  position: relative;
+  padding-left: 30px;
+}
+
+.entry--plain {
+  padding-left: 0;
+}
+
+.entry__dot {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink-34);
+  /* The ring is page-coloured, so the dot punches a hole in the spine. */
+  box-shadow: 0 0 0 4px var(--pf-bg);
+}
+
+.entry__dot--current {
+  background: var(--pf-acc);
+}
+
+.entry__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.entry__role {
+  font: 500 17px/1.3 var(--font-sans);
+}
+
+.entry__when {
+  font: 400 13px var(--font-mono);
+  color: var(--ink-45);
+}
+
+.entry__where {
+  margin-top: 5px;
+  font-size: 14.5px;
+  color: var(--ink-58);
+}
+
+.stack-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 560px) {
+  .entry__head {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* ─── Project cards ──────────────────────────────────────────────────────── */
+
+.cards {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--ink-11);
+}
+
+.card:hover {
+  border-color: var(--acc-55);
+}
+
+.card__media {
+  aspect-ratio: 16 / 7;
+  border-bottom: 1px solid var(--ink-11);
+}
+
+.card__body {
+  padding: 20px 22px 22px;
+}
+
+.card__meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.card__slug {
+  font: 500 12.5px var(--font-mono);
+  color: var(--pf-acc);
+}
+
+.card__stack {
+  font: 400 12.5px var(--font-mono);
+  color: var(--ink-42);
+}
+
+.card__title {
+  margin-top: 9px;
+  font: 500 19px/1.3 var(--font-sans);
+}
+
+.card__blurb {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--ink-68);
+}
+
+.hero {
+  margin-top: 26px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--ink-11);
+}
+
+.outlinks {
+  margin-top: 14px;
+  display: flex;
+  gap: 20px;
+  font: 400 13px var(--font-mono);
+  color: var(--ink-45);
+}
+
+/* ─── Tag chips ──────────────────────────────────────────────────────────── */
+
+.tags {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 400 13px var(--font-mono);
+  color: var(--ink-70);
+}
+
+.tag {
+  border: 1px solid var(--ink-14);
+  padding: 5px 9px;
+}
+
+/* ─── Link tiles (contact profiles) ──────────────────────────────────────── */
+
+.tiles {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  border: 1px solid var(--ink-11);
+  padding: 14px 16px;
+  font: 400 13.5px var(--font-mono);
+  display: flex;
+  justify-content: space-between;
+  color: var(--pf-acc);
+}
+
+.tile:hover {
+  border-color: var(--acc-55);
+  text-decoration: none;
+}
+
+.tile__arrow {
+  color: var(--ink-40);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+
+.btn {
+  border: 1px solid var(--acc-45);
+  background: none;
+  padding: 9px 14px;
+  font: 400 13px var(--font-mono);
+  color: var(--pf-acc);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--pf-acc);
+  text-decoration: none;
+}
+
+.btn--send {
+  border-color: var(--acc-55);
+  padding: 10px 16px;
+}
+
+.btn--send:hover {
+  background: var(--acc-10);
+}
+
+.btnrow {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.note {
+  font: 400 12.5px var(--font-mono);
+  color: var(--ink-42);
+}
+
+.chev {
+  transition: transform 0.2s ease;
+}
+
+.chev--open {
+  transform: rotate(180deg);
+}
+
+/* ─── Form ───────────────────────────────────────────────────────────────── */
+
+.form {
+  border-top: 1px solid var(--ink-11);
+  padding: 22px 2px 26px;
+}
+
+.form__grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field--block {
+  margin-top: 16px;
+}
+
+.field__label {
+  font: 400 12.5px var(--font-mono);
+  color: var(--ink-50);
+}
+
+.field input,
+.field textarea {
+  background: var(--ink-4);
+  border: 1px solid var(--ink-14);
+  color: var(--pf-ink);
+  font: 400 14.5px/1.6 var(--font-sans);
+  padding: 10px 12px;
+  outline: none;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--acc-70);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconbtn {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 1px solid var(--ink-18);
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink-60);
+}
+
+.iconbtn:hover {
+  border-color: var(--acc-60);
+  color: var(--pf-acc);
+}
+
+/* ─── Code viewer ────────────────────────────────────────────────────────── */
+
+.code {
+  margin-top: 26px;
+  border: 1px solid var(--ink-11);
+  background: var(--ink-3);
+  overflow: hidden;
+}
+
+.code__inner {
+  display: flex;
+  padding: 14px 0;
+}
+
+.code__gutter {
+  flex: none;
+  width: 52px;
+  text-align: right;
+  padding-right: 18px;
+  font: 400 13px/1.9 var(--font-code);
+  color: var(--ink-40);
+  user-select: none;
+  white-space: pre;
+}
+
+.code__body {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding-right: 18px;
+  margin: 0;
+  font: 400 13px/1.9 var(--font-code);
+  color: var(--ink-80);
+  white-space: pre;
+}
+
+.tok-str {
+  color: var(--pf-acc);
+}
+
+.tok-com {
+  color: var(--ink-72);
+}
+
+/* ─── Pager ──────────────────────────────────────────────────────────────── */
+
+.pager {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-11);
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.is-compact .pager {
+  flex-direction: column;
+}
+
+.pager__btn {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--ink-11);
+  background: none;
+  padding: 13px 16px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pager__btn--next {
+  text-align: right;
+}
+
+.pager__btn:hover {
+  border-color: var(--acc-55);
+}
+
+.pager__dir {
+  font: 400 11.5px/1 var(--font-mono);
+  color: var(--ink-40);
+}
+
+.pager__name {
+  margin-top: 7px;
+  font: 400 14px/1.4 var(--font-code);
+  color: var(--pf-acc);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Image slot ─────────────────────────────────────────────────────────── */
+
+.slot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink-4);
+  color: var(--ink-38);
+  font: 400 12.5px/1.6 var(--font-mono);
+  text-align: center;
+  padding: 16px;
+}
+
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Home ───────────────────────────────────────────────────────────────── */
+
+.home__role {
+  margin-top: 12px;
+  font: 400 20px/1.4 var(--font-code);
+  color: var(--pf-acc);
+}
+
+.stack-list--roomy {
+  gap: 28px;
+}
+
+/* Inline links that should read as text, not as links, until hovered. */
+.entry__where a,
+.def__key a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry__where a:hover,
+.def__key a:hover {
+  color: var(--pf-acc);
+  text-decoration: none;
+}
+
+/* ─── Form status ────────────────────────────────────────────────────────── */
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn:disabled:hover {
+  border-color: var(--acc-45);
+  background: none;
+}
+
+.field input:disabled,
+.field textarea:disabled {
+  opacity: 0.6;
+}
+
+.formstatus {
+  margin-top: 14px;
+  font: 400 12.5px/1.7 var(--font-mono);
+}
+
+.formstatus--ok {
+  color: var(--pf-acc);
+}
+
+.formstatus--err {
+  color: var(--pf-ink);
+}
+
+/* ─── Colophon ───────────────────────────────────────────────────────────── */
+/* Sits under the pager, which already draws the dividing rule. */
+
+.colophon {
+  margin-top: 26px;
+  font: 400 11.5px/1.6 var(--font-mono);
+  color: var(--ink-34);
+}
+
+/* A section whose body opens with prose shouldn't double up on top margin. */
+.section__body > .p:first-child {
+  margin-top: 0;
+}
