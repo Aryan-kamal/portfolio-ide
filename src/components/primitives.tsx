@@ -32,7 +32,7 @@ export function Section({
   children?: ReactNode;
   /** Override the default 44px top margin where the design differs. */
   gap?: number;
-  /** Drop the underline. Used for the home page's "Where to go". */
+  /** Drop the underline, for bodies that open with their own rule. */
   bare?: boolean;
 }) {
   return (
@@ -108,36 +108,11 @@ export function Def({
   );
 }
 
-export function Tags({ items }: { items: string[] }) {
-  return (
-    <div className="tags">
-      {items.map((t) => (
-        <span className="tag" key={t}>
-          {t}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function Callout({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="callout">
       <div className="callout__label">{label}</div>
       <div className="callout__body">{children}</div>
-    </div>
-  );
-}
-
-export function OutLinks({ source, demo }: { source: string; demo: string }) {
-  return (
-    <div className="outlinks">
-      <a href={source} target="_blank" rel="noopener noreferrer">
-        source ↗
-      </a>
-      <a href={demo} target="_blank" rel="noopener noreferrer">
-        live demo ↗
-      </a>
     </div>
   );
 }

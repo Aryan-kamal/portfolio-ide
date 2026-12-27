@@ -79,7 +79,7 @@ export function App() {
                   {renderRoute(ide.active, ide.open)}
                   <Pager prevId={ide.prevId} nextId={ide.nextId} onGo={ide.open} />
                   <footer className="colophon">
-                    © {new Date().getFullYear()} Aryan Kamal. All Rights Reserved.
+                    © {Math.max(2027, new Date().getFullYear())} Aryan Kamal. All Rights Reserved.
                   </footer>
                 </div>
                 {showOutline ? <Outline items={meta.toc} /> : null}

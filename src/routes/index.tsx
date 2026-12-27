@@ -4,10 +4,8 @@ import { Home } from './Home';
 import { About } from './About';
 import { Experience } from './Experience';
 import { Skills } from './Skills';
-import { Projects } from './Projects';
-import { CraftCulture } from './CraftCulture';
-import { Chatterly } from './Chatterly';
 import { Achievements } from './Achievements';
+import { Agents } from './Agents';
 import { Contact } from './Contact';
 import { IndexCss } from './IndexCss';
 import { PackageJson } from './PackageJson';
@@ -25,14 +23,10 @@ export function renderRoute(id: FileId, onOpen: (next: FileId) => void): ReactEl
       return <Experience />;
     case 'skills':
       return <Skills />;
-    case 'projects':
-      return <Projects onOpen={onOpen} />;
-    case 'craft':
-      return <CraftCulture />;
-    case 'chatterly':
-      return <Chatterly />;
     case 'achievements':
       return <Achievements />;
+    case 'agents':
+      return <Agents />;
     case 'contact':
       return <Contact />;
     case 'css':

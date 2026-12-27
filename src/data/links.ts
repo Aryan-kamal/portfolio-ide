@@ -38,16 +38,8 @@ export const RESUME_URL =
 export const RESUME_HINT = 'opens in Google Drive';
 export const SHOW_RESUME_LINK = true;
 
-export const PROJECT_LINKS = {
-  craft: {
-    source: 'https://github.com/Aryan-kamal/craft_culture_frontend',
-    demo: 'https://craft-culture-frontend.vercel.app/',
-  },
-  chatterly: {
-    source: 'https://github.com/Aryan-kamal/chatterly',
-    demo: 'https://chatterly-ivory.vercel.app',
-  },
-} as const;
+/** This site's own repo, linked from the readme page. */
+export const SOURCE_URL = 'https://github.com/Aryan-kamal/portfolio-ide';
 
 /** Employers, linked from the experience timeline. */
 export const COMPANIES: Record<string, string> = {

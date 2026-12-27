@@ -18,9 +18,10 @@ const INDUSTRY: Role[] = [
     place: 'Bangalore',
     current: true,
     points: [
-      'Shipped 25+ features and bug fixes across 3 production repositories for an AI-native CRM serving 50+ enterprise customers, contributing to Meta Ads, LinkedIn, WhatsApp integrations, and a shared design system.',
-      'Redesigned the no-code workflow automation canvas using React, Next.js, TypeScript, and React Flow, adding run-path visualization, breadcrumbs, minimap, and inline condition previews.',
-      'Created the AI Agent credit management module end-to-end with Node.js/TypeScript REST APIs and a React dashboard, implementing server-side pagination, analytics, infinite scrolling, and configurable usage limits.',
+      'Shipped 60+ features and fixes to a CRM used by 50+ enterprise customers, including Outlook and X integrations and upgrades to Meta Ads, LinkedIn, WhatsApp and Gmail.',
+      'Built Slack delivery for scheduled AI agent tasks, using Temporal and the Slack API.',
+      'Redesigned the no-code workflow builder with React Flow and Next.js, so users can trace any run without opening each step.',
+      'Built AI credit management end to end: Next.js APIs on PostgreSQL, Redis caching, and a dashboard with spend limits and per-team usage.',
     ],
   },
   {
@@ -29,8 +30,8 @@ const INDUSTRY: Role[] = [
     company: 'Xelron AI',
     place: 'Remote',
     points: [
-      'Analyzed and resolved issues in open-source Python repositories, delivering production-ready code across diverse codebases.',
-      'Refined AI prompts and provided structured human feedback to improve code quality and solution reliability, while mentoring interns on repository workflows and debugging practices.',
+      'Found and fixed issues across a range of open-source Python repositories.',
+      'Refined AI prompts and gave structured feedback to improve code quality, and mentored interns on debugging and repository workflows.',
     ],
   },
   {
@@ -39,7 +40,7 @@ const INDUSTRY: Role[] = [
     company: 'AirDawg Labs',
     place: 'Remote',
     points: [
-      'Worked on multiple AI-driven projects, Terminal bench projects, training models through human feedback, comparing generated responses, and refining prompts to achieve more accurate and context-aware outputs.',
+      'Trained AI models through human feedback, including on Terminal bench projects: comparing responses and refining prompts for more accurate, context-aware output.',
     ],
   },
   {
@@ -48,8 +49,8 @@ const INDUSTRY: Role[] = [
     company: 'Prodigy Infotech',
     place: 'Remote',
     points: [
-      'Redesigned and optimized 5+ user-facing pages, improving UI/UX and routing performance.',
-      'Integrated REST APIs between the frontend and backend, contributing to reliable feature delivery in an Agile environment using Git and code reviews.',
+      'Redesigned 5+ user-facing pages and improved routing performance.',
+      'Connected the frontend to REST APIs, working in an Agile team with code reviews.',
     ],
   },
   {
@@ -58,7 +59,8 @@ const INDUSTRY: Role[] = [
     company: 'Shipd.ai',
     place: 'Remote',
     points: [
-      'Designed, solved, and validated 50+ DSA problems aligned with real-world constraints and competitive programming standards, delivering performance-optimized solutions, comprehensive test cases, and refactored full-stack code to improve efficiency, code quality, and system stability.',
+      'Designed, solved and tested 50+ coding problems to competitive programming standards.',
+      'Refactored full-stack code for efficiency, quality and stability.',
     ],
   },
 ];
@@ -69,8 +71,8 @@ const RESPONSIBILITY: Role[] = [
     when: 'Aug 2024 - Aug 2025',
     company: 'INSPIRE, college spiritual club',
     points: [
-      'Led and organized 10+ spiritual and community events, increasing student participation by around 40% and contributing to a more inclusive and engaged campus culture.',
-      'Mentored 20+ juniors through weekly sessions on Data Structures & Algorithms and Web Development, leading to improved coding proficiency and an increase in peer-led project submissions.',
+      'Led 10+ spiritual and community events and grew student participation by around 40%.',
+      'Mentored 20+ juniors through weekly DSA and web development sessions, which led to more peer-led projects.',
     ],
   },
 ];
@@ -108,8 +110,7 @@ export function Experience() {
     <div>
       <PageTitle>Experience</PageTitle>
       <Lead>
-        Full-time, internship and freelance roles, most recent first, followed by positions of
-        responsibility.
+        Five roles since 2024, from setting coding problems to building an enterprise CRM.
       </Lead>
 
       <Section title="Industry experience" anchor="s-industry" gap={42}>
@@ -121,7 +122,7 @@ export function Experience() {
         </div>
       </Section>
 
-      <Section title="Positions of responsibility" anchor="s-por" gap={46}>
+      <Section title="Leadership" anchor="s-por" gap={46}>
         <div className="stack-list stack-list--roomy">
           {RESPONSIBILITY.map((r) => (
             <Entry key={r.role + r.company} role={r} timeline={false} />

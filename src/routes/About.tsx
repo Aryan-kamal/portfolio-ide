@@ -6,12 +6,11 @@ export function About() {
     <div>
       <PageTitle>About</PageTitle>
       <Lead>
-        I'm Aryan Kamal, a software developer with a strong foundation in data structures,
-        algorithms, and modern web technologies.
+        I'm Aryan. I solve hard problems and turn them into simple products.
       </Lead>
       <Para>
-        I thrive on solving complex problems, building scalable applications, and continuously
-        learning to stay ahead in the tech world.
+        1000+ coding problems taught me how to think. Shipping to real customers taught me what
+        matters.
       </Para>
 
       <Callout label="Currently">
@@ -39,7 +38,7 @@ export function About() {
           <div className="cell">
             <div className="cell__title">Problem solving</div>
             <div className="cell__body">
-              1000+ DSA problems across LeetCode, CodeChef, Codeforces and GeeksforGeeks.
+              LeetCode Knight, ranked in the top 5.78% worldwide. 3-star on CodeChef.
             </div>
           </div>
         </div>

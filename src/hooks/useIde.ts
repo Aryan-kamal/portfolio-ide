@@ -38,7 +38,6 @@ export function useIde(paneRef: RefObject<HTMLElement | null>, compact: boolean)
   const [rootOpen, setRootOpen] = useState(true);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
     src: true,
-    projects: true,
   });
 
   const scrollTop = useCallback(() => {

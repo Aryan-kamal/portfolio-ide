@@ -1,34 +1,26 @@
 import { PROFILE } from '../data/links';
 import { Def, Defs, Lead, PageTitle } from '../components/primitives';
 
-const ITEMS = [
+const ITEMS: { label: string; anchor: string; href: string; headline: string; detail?: string }[] = [
   {
     label: 'LeetCode',
     anchor: 's-leetcode',
     href: PROFILE.leetcode,
-    headline: 'Ranked in the top 5.78% globally.',
-    detail: 'Knight badge, peak rating of 1852, and an under-900 rank in a contest with 29,000+ participants.',
+    headline: 'Knight badge, top 5.78% worldwide.',
+    detail: 'Peak rating 1852, and a top-900 finish among 29,000+ participants in one contest.',
   },
   {
     label: 'CodeChef',
     anchor: 's-codechef',
     href: PROFILE.codechef,
-    headline: '3-star rating with global ranks within Top 500.',
-    detail: 'Achieved top ranks in multiple contests on the platform.',
+    headline: '3-star, with top-500 global finishes.',
   },
   {
     label: 'DSA & CP',
     anchor: 's-dsa',
     href: PROFILE.codolio,
-    headline: 'Solved over 1000 DSA problems on LeetCode, GeeksforGeeks, CodeChef, and Codeforces.',
-    detail: 'Consistent problem-solving and competitive programming across multiple platforms.',
-  },
-  {
-    label: 'Techsphurti',
-    anchor: 's-techsphurti',
-    headline:
-      'Attended Techsphurti camp at IIT Kanpur in March 2023 alongside 50+ participants, gaining hands-on exposure to basic AI/ML concepts.',
-    detail: 'Workshops and sessions led by IITK professors on emerging technologies and research applications.',
+    headline: '1000+ problems solved across LeetCode, GeeksforGeeks, CodeChef and Codeforces.',
+    detail: 'All four profiles, counted in one place on Codolio.',
   },
 ];
 
@@ -37,7 +29,7 @@ export function Achievements() {
     <div>
       <PageTitle>Achievements</PageTitle>
       <Lead>
-        Competitive programming ratings and training, with the numbers as stated on each platform.
+        1000+ problems, four platforms, one Knight badge.
       </Lead>
       <div style={{ marginTop: 30 }}>
         <Defs>
@@ -48,17 +40,13 @@ export function Achievements() {
               tall
               accent
               label={
-                'href' in i && i.href ? (
-                  <a href={i.href} target="_blank" rel="noopener noreferrer">
-                    {i.label} ↗
-                  </a>
-                ) : (
-                  i.label
-                )
+                <a href={i.href} target="_blank" rel="noopener noreferrer">
+                  {i.label} ↗
+                </a>
               }
             >
               <div className="def__val">{i.headline}</div>
-              <div className="def__sub">{i.detail}</div>
+              {i.detail ? <div className="def__sub">{i.detail}</div> : null}
             </Def>
           ))}
         </Defs>

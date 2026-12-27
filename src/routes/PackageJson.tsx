@@ -35,7 +35,7 @@ export function PackageJson() {
       <Lead>
         The actual manifest for this site. Two runtime dependencies: React and React DOM. No UI
         library, no CSS framework, no state manager; the routing, the command palette and the
-        styling are all hand-written.
+        styling are all custom-built.
       </Lead>
       <CodeBlock lines={LINES} />
     </div>

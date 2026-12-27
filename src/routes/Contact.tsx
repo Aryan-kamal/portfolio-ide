@@ -67,8 +67,7 @@ export function Contact() {
     <div>
       <PageTitle>Contact</PageTitle>
       <Lead>
-        Email is the most reliable way to reach me. I'm open to full-time software engineering roles
-        and freelance work.
+        Got a role, a project or a hard problem? Email is the best way to reach me.
       </Lead>
 
       <div style={{ marginTop: 30 }}>
@@ -80,12 +79,11 @@ export function Contact() {
               </a>
               <button
                 type="button"
-                className="iconbtn"
+                className="btn btn--toggle"
                 onClick={() => setFormOpen((v) => !v)}
-                title="Write a message"
                 aria-expanded={formOpen}
-                aria-label="Write a message"
               >
+                write a message
                 <ChevronIcon open={formOpen} size={11} />
               </button>
             </div>
@@ -93,7 +91,7 @@ export function Contact() {
 
           {formOpen ? (
             <form className="form" onSubmit={submit} noValidate>
-              <div className="callout__label">Send a quick note</div>
+              <div className="callout__label">Say hello</div>
               <div className="form__grid">
                 <label className="field">
                   <span className="field__label">name</span>
@@ -138,7 +136,7 @@ export function Contact() {
 
               {status.kind === 'sent' ? (
                 <div className="formstatus formstatus--ok" role="status">
-                  Message sent. I'll get back to you.
+                  Got it. I'll get back to you.
                 </div>
               ) : null}
               {status.kind === 'error' ? (

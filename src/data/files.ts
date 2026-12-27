@@ -5,11 +5,9 @@ export type FileId =
   | 'intro'
   | 'experience'
   | 'skills'
-  | 'projects'
-  | 'craft'
-  | 'chatterly'
   | 'achievements'
   | 'css'
+  | 'agents'
   | 'contact'
   | 'gitignore'
   | 'pkg'
@@ -64,7 +62,7 @@ export const FILES: Record<FileId, FileMeta> = {
     tag: 'tsx',
     lang: 'TypeScript',
     crumb: 'src › experience.tsx',
-    toc: [{ label: 'Industry experience', anchor: 's-industry' }, { label: 'Positions of responsibility', anchor: 's-por' }],
+    toc: [{ label: 'Industry experience', anchor: 's-industry' }, { label: 'Leadership', anchor: 's-por' }],
     words: [
       'experience', 'work', 'superleap', 'xelron', 'airdawg', 'prodigy', 'shipd',
       'intern', 'leadership', 'inspire',
@@ -76,39 +74,12 @@ export const FILES: Record<FileId, FileMeta> = {
     tag: '{ }',
     lang: 'JSON',
     crumb: 'src › skills.json',
-    toc: [{ label: 'Languages', anchor: 's-languages' }, { label: 'Frontend', anchor: 's-frontend' }, { label: 'Backend & data', anchor: 's-backend' }, { label: 'Tools', anchor: 's-tools' }],
+    toc: [{ label: 'Languages', anchor: 's-languages' }, { label: 'Frontend', anchor: 's-frontend' }, { label: 'Backend & data', anchor: 's-backend' }, { label: 'Tools', anchor: 's-tools' }, { label: 'AI & LLM', anchor: 's-ai' }],
     words: [
       'skills', 'stack', 'javascript', 'typescript', 'react', 'next', 'node', 'express',
       'mongodb', 'postgresql', 'python', 'linux', 'socket', 'graphql', 'tailwind',
-      'redux', 'zustand',
+      'redux', 'zustand', 'prisma', 'redis', 'temporal',
     ],
-  },
-  projects: {
-    name: 'index.tsx',
-    path: 'src/projects/index.tsx',
-    tag: 'tsx',
-    lang: 'TypeScript',
-    crumb: 'src › projects › index.tsx',
-    toc: [{ label: 'Craft Culture', anchor: 's-craft' }, { label: 'Chatterly', anchor: 's-chatterly' }],
-    words: ['projects', 'index', 'builds', 'work'],
-  },
-  craft: {
-    name: 'craft-culture.tsx',
-    path: 'src/projects/craft-culture.tsx',
-    tag: 'tsx',
-    lang: 'TypeScript',
-    crumb: 'src › projects › craft-culture.tsx',
-    toc: [{ label: 'Overview', anchor: 's-overview' }, { label: 'What I built', anchor: 's-built' }, { label: 'Stack', anchor: 's-stack' }],
-    words: ['craft', 'culture', 'ngo', 'commerce', 'artisan', 'admin', 'jwt'],
-  },
-  chatterly: {
-    name: 'chatterly.tsx',
-    path: 'src/projects/chatterly.tsx',
-    tag: 'tsx',
-    lang: 'TypeScript',
-    crumb: 'src › projects › chatterly.tsx',
-    toc: [{ label: 'Overview', anchor: 's-overview' }, { label: 'What I built', anchor: 's-built' }, { label: 'Stack', anchor: 's-stack' }],
-    words: ['chatterly', 'chat', 'socket', 'realtime', 'daisyui', 'messaging'],
   },
   achievements: {
     name: 'achievements.tsx',
@@ -116,10 +87,10 @@ export const FILES: Record<FileId, FileMeta> = {
     tag: 'tsx',
     lang: 'TypeScript',
     crumb: 'src › achievements.tsx',
-    toc: [{ label: 'LeetCode', anchor: 's-leetcode' }, { label: 'CodeChef', anchor: 's-codechef' }, { label: 'DSA & CP', anchor: 's-dsa' }, { label: 'Techsphurti', anchor: 's-techsphurti' }],
+    toc: [{ label: 'LeetCode', anchor: 's-leetcode' }, { label: 'CodeChef', anchor: 's-codechef' }, { label: 'DSA & CP', anchor: 's-dsa' }],
     words: [
       'achievements', 'leetcode', 'codechef', 'codeforces', 'knight', 'dsa',
-      'contest', 'rating', 'techsphurti',
+      'contest', 'rating',
     ],
   },
   css: {
@@ -149,6 +120,15 @@ export const FILES: Record<FileId, FileMeta> = {
     toc: [],
     words: ['gitignore', 'git', 'ignore', 'secrets'],
   },
+  agents: {
+    name: 'AGENTS.md',
+    path: 'AGENTS.md',
+    tag: 'md',
+    lang: 'Markdown',
+    crumb: 'AGENTS.md',
+    toc: [{ label: 'Ground rules', anchor: 's-rules' }, { label: 'Where I learned them', anchor: 's-proof' }],
+    words: ['agents', 'ai', 'llm', 'prompt', 'models', 'training', 'productivity', 'learning', 'rules'],
+  },
   contact: {
     name: 'contact.tsx',
     path: 'contact.tsx',
@@ -165,14 +145,14 @@ export const FILES: Record<FileId, FileMeta> = {
     lang: 'Markdown',
     crumb: 'readme.md',
     toc: [],
-    words: ['readme', 'read', 'md', 'markdown', 'start', 'overview', 'intro'],
+    words: ['readme', 'read', 'md', 'markdown', 'start', 'overview', 'intro', 'source', 'trie', 'cache'],
   },
 };
 
 /** Reading order. Drives prev/next paging and orders palette results. */
 export const ORDER: FileId[] = [
-  'home', 'intro', 'experience', 'skills', 'projects', 'craft', 'chatterly',
-  'achievements', 'css', 'contact', 'gitignore', 'pkg', 'readme',
+  'home', 'intro', 'experience', 'skills', 'achievements', 'css', 'agents',
+  'contact', 'gitignore', 'pkg', 'readme',
 ];
 
 export type TreeNode =
@@ -188,10 +168,10 @@ export const TREE: TreeNode[] = [
     file('intro'),
     file('experience'),
     file('skills'),
-    folder('projects', [file('projects'), file('craft'), file('chatterly')]),
     file('achievements'),
     file('css'),
   ]),
+  file('agents'),
   file('contact'),
   file('gitignore'),
   file('pkg'),
@@ -204,12 +184,10 @@ export const SLUGS: Record<FileId, string> = {
   intro: 'about',
   experience: 'experience',
   skills: 'skills',
-  projects: 'projects',
-  craft: 'projects/craft-culture',
-  chatterly: 'projects/chatterly',
   achievements: 'achievements',
   contact: 'contact',
   css: 'index-css',
+  agents: 'agents',
   pkg: 'package-json',
   gitignore: 'gitignore',
   readme: 'readme',
