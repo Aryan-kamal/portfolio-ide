@@ -1,71 +1,75 @@
-# Portfolio IDE
+# Aryan Kamal's portfolio
 
-Aryan Kamal's developer portfolio, laid out like a code editor: a file explorer,
-tabs, a breadcrumb, a status bar and a ⌘P command palette. Each "file" in the
-tree is a page.
+**[See it live →](https://portfolio-aryan-ide.vercel.app)**
 
-Built from the `Portfolio IDE.dc.html` design concept.
+[![The Experience page, laid out as a git history inside a code editor](docs/screenshot.png)](https://portfolio-aryan-ide.vercel.app/#experience)
+
+A portfolio that works like a code editor. Every page is a file, and some look
+the part: my [jobs](https://portfolio-aryan-ide.vercel.app/#experience) are a git
+history, my [achievements](https://portfolio-aryan-ide.vercel.app/#achievements)
+are a passing test run, and my
+[skills](https://portfolio-aryan-ide.vercel.app/#skills) are valid JSON.
+
+- **Two runtime dependencies:** React and React DOM. No UI library, no router.
+- **Interview questions doing real work:** a trie runs the search, an LRU cache
+  remembers recent pages, and a stack takes you back when you close a tab.
+- **Made to be used:** press ⌘P or Ctrl+P to search. It has dark and light
+  themes, and it works on phones.
+- **Built with the help of AI.**
+  [AGENTS.md](https://portfolio-aryan-ide.vercel.app/#agents) on the site explains
+  how I work with it.
 
 ## Run it
+
+Needs Node 18, 20, or 22 and up.
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # typecheck + production build into dist/
-npm run preview  # serve the built output
+npm run build    # typecheck, then build into dist/
+npm run preview  # serve the build
 ```
 
-Static output. Deploy `dist/` anywhere (Vercel, Netlify, GitHub Pages).
+The output is static, so `dist/` can be hosted anywhere. Vercel publishes `main`.
 
 ## How it fits together
 
 ```
 src/
-  App.tsx              the editor shell: explorer, tabs, pane, status bar
-  data/files.ts        the file tree: names, paths, breadcrumbs, outline, search keywords
-  data/links.ts        every outbound URL, in one place
-  hooks/useIde.ts      tabs, active file, history, hash routing, palette
-  hooks/useTheme.ts    dark/light, persisted to localStorage
-  lib/                 trie, LRU cache, history stack
-  components/          shell chrome + shared content primitives
-  routes/              one component per file in the tree
-  styles/              tokens.css, ide.css, content.css
+  App.tsx        the editor shell: explorer, tabs, page, status bar
+  data/          files.ts lists every page, links.ts holds every outbound link
+  hooks/         tabs, history, hash routing, search, theme
+  lib/           the trie, LRU cache and stack
+  components/    the editor's parts, and the building blocks pages share
+  routes/        one component per page
+  styles/        colours, editor, page content
 ```
 
 ### The three data structures
 
-The in-site `readme.md` page says a trie, an LRU cache and a stack power the site. They do:
-
-- **`lib/trie.ts`** every file is indexed by keyword prefix, so ⌘P matches on
-  the first keystroke instead of scanning.
-- **`lib/lru.ts`** an empty palette shows the four most recently opened files;
-  the least recently used is evicted. Immutable, so it lives in React state.
-- **`lib/stack.ts`** visit history. Closing the active tab pops back to the
-  last file you were actually reading, not whatever sits next to it.
+- **[`lib/trie.ts`](src/lib/trie.ts)** indexes every page by keyword, so search
+  matches from the first letter.
+- **[`lib/lru.ts`](src/lib/lru.ts)** keeps the last four pages you opened, and
+  search lists them before you type.
+- **[`lib/stack.ts`](src/lib/stack.ts)** holds your visit history. Close a tab and
+  you land on the page you were reading before it, not the one sitting next to it.
 
 ### Styling
 
-Four colours per theme (`--pf-bg`, `--pf-ink`, `--pf-acc`, `--pf-shade`) in
-`styles/tokens.css`. Every muted tone on the site is the ink mixed down with
-transparency via the `--ink-*` ramp, so no page introduces a new colour. The one
-exception is `--pf-ok`, a green for the ticks on the achievements page.
+Each theme is four colours, set in [`tokens.css`](src/styles/tokens.css). Every
+other tone is one of them mixed with transparency. The one exception is `--pf-ok`,
+the green on the achievements page.
 
-Pages compose the primitives in `components/primitives.tsx`
-(`PageTitle`, `Section`, `Def`, `Bullets`, `Callout`, `CodeBlock`,
-`CodeLines`, …). If a page
-needs a look that isn't there, add it to `content.css` rather than styling in
-place. That's what keeps the 11 pages consistent.
+Pages are put together from
+[`components/primitives.tsx`](src/components/primitives.tsx). If a page needs a new
+look, add it to `content.css` instead of styling it in place.
 
-## Adding a page
+## Add a page
 
-1. Add an entry to `FILES` in `src/data/files.ts` (name, path, tag, breadcrumb,
-   outline, search keywords).
-2. Add its id to `ORDER` (drives prev/next paging) and to `SLUGS` (its URL hash).
-3. Place it in `TREE`.
-4. Add a component in `src/routes/` and a case in `src/routes/index.tsx`.
+1. In `src/data/files.ts`, add its id to the `FileId` type, then to `FILES`,
+   `ORDER`, `TREE` and `SLUGS`.
+2. Create its component in `src/routes/`.
+3. Add a case for it in `src/routes/index.tsx`.
 
-## Links
-
-All outbound links (profiles, employers, resume) are
-real and live in `src/data/links.ts`. The resume is the hosted Drive link, not a
-file in this repo.
+Two pages are copies of real files: `index.css` shows `tokens.css`, and
+`package.json` shows itself. Update them when those files change.
