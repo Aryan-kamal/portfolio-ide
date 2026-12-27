@@ -46,7 +46,7 @@ export function About() {
 
       <Section title="Education" anchor="s-edu" gap={46}>
         <div className="stack-list">
-          <div className="entry entry--plain">
+          <div className="entry">
             <div className="entry__head">
               <div>
                 <div className="entry__role" style={{ fontSize: 15.5 }}>
@@ -60,7 +60,7 @@ export function About() {
               <div className="entry__when">Nov 2022 - May 2026</div>
             </div>
           </div>
-          <div className="entry entry--plain">
+          <div className="entry">
             <div className="entry__head">
               <div>
                 <div className="entry__role" style={{ fontSize: 15.5 }}>

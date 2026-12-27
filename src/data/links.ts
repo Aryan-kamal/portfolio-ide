@@ -41,7 +41,7 @@ export const SHOW_RESUME_LINK = true;
 /** This site's own repo, linked from the readme page. */
 export const SOURCE_URL = 'https://github.com/Aryan-kamal/portfolio-ide';
 
-/** Employers, linked from the experience timeline. */
+/** Employers, linked from the experience page. */
 export const COMPANIES: Record<string, string> = {
   'Superleap AI CRM': 'https://superleap.com/',
   'Xelron AI': 'https://www.xelron.in/',

@@ -1,13 +1,15 @@
 /* Design tokens.
-   Four colours per theme. Everything else in the
-   portfolio is one of these three mixed down with transparency, which is why
-   the whole site reads as one surface. */
+   Four colours per theme, and everything else in the portfolio is one of them
+   mixed down with transparency, which is why the whole site reads as one
+   surface. The exception is --pf-ok, a green kept for passing tests on the
+   achievements page. */
 
 :root {
   --pf-bg: #21252b;
   --pf-ink: #c8ced9;
   --pf-acc: #61afef;
   --pf-shade: #000000;
+  --pf-ok: #98c379;
 
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
@@ -19,6 +21,7 @@
   --pf-ink: #2b3038;
   --pf-acc: #1f6feb;
   --pf-shade: #3a3a35;
+  --pf-ok: #2e7d32;
 }
 
 /* The single ink ramp. Every muted tone on the site is one of these: never a

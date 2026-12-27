@@ -47,10 +47,12 @@ The in-site `readme.md` page says a trie, an LRU cache and a stack power the sit
 
 Four colours per theme (`--pf-bg`, `--pf-ink`, `--pf-acc`, `--pf-shade`) in
 `styles/tokens.css`. Every muted tone on the site is the ink mixed down with
-transparency via the `--ink-*` ramp, so no page introduces a new colour.
+transparency via the `--ink-*` ramp, so no page introduces a new colour. The one
+exception is `--pf-ok`, a green for the ticks on the achievements page.
 
 Pages compose the primitives in `components/primitives.tsx`
-(`PageTitle`, `Section`, `Def`, `Bullets`, `Callout`, `CodeBlock`, …). If a page
+(`PageTitle`, `Section`, `Def`, `Bullets`, `Callout`, `CodeBlock`,
+`CodeLines`, …). If a page
 needs a look that isn't there, add it to `content.css` rather than styling in
 place. That's what keeps the 11 pages consistent.
 

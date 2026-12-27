@@ -86,8 +86,8 @@
 }
 
 /* ─── Definition rows, the workhorse ─────────────────────────────────────── */
-/* label column + body, hairline between. Used by skills, achievements,
-   contact, education and the data-structures table. One pattern, four pages. */
+/* label column + body, hairline between. Used by contact, AGENTS.md and the
+   readme. One pattern, three pages. */
 
 .defs {
   display: flex;
@@ -96,7 +96,7 @@
 
 .def {
   display: grid;
-  grid-template-columns: var(--def-label, 150px) 1fr;
+  grid-template-columns: 150px 1fr;
   gap: 24px;
   padding: 15px 2px;
   border-top: 1px solid var(--ink-11);
@@ -110,16 +110,6 @@
   padding: 20px 2px;
 }
 
-.def--wide {
-  --def-label: 200px;
-}
-
-.def--narrow {
-  --def-label: 110px;
-  gap: 20px;
-  padding: 13px 2px;
-}
-
 .def__key {
   font: 400 13.5px/1.7 var(--font-mono);
   color: var(--ink-45);
@@ -131,19 +121,9 @@
   line-height: 1.6;
 }
 
-.def__key--strong {
-  font: 500 14.5px/1.4 var(--font-sans);
-  color: var(--pf-ink);
-}
-
 .def__val {
   font-size: 15.5px;
   color: var(--ink-85);
-}
-
-.def__val--mono {
-  font: 400 14.5px/1.85 var(--font-mono);
-  color: var(--ink-72);
 }
 
 .def__sub {
@@ -260,49 +240,153 @@
   color: var(--ink-60);
 }
 
-/* ─── Timeline (experience) ──────────────────────────────────────────────── */
+/* ─── Commit graph (experience) ──────────────────────────────────────────── */
+/* Each role is a commit. The line runs from one dot down to the next, so it
+   follows the rows as they open and close. */
 
-.timeline {
-  margin-top: 22px;
+.commits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commit {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+  padding: 0 0 10px 30px;
 }
 
-.timeline__spine {
+.commit::before {
+  content: '';
   position: absolute;
-  left: 5px;
-  top: 12px;
-  bottom: 12px;
-  width: 1px;
-  background: var(--ink-14);
+  left: 6px;
+  top: 21px;
+  bottom: -21px;
+  width: 2px;
+  background: var(--acc-45);
 }
 
-.entry {
-  position: relative;
-  padding-left: 30px;
+.commit:last-child::before {
+  display: none;
 }
 
-.entry--plain {
-  padding-left: 0;
-}
-
-.entry__dot {
+.commit__dot {
   position: absolute;
-  left: 0;
-  top: 7px;
-  width: 11px;
-  height: 11px;
+  left: 2px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--ink-34);
-  /* The ring is page-coloured, so the dot punches a hole in the spine. */
-  box-shadow: 0 0 0 4px var(--pf-bg);
+  background: var(--pf-acc);
+  /* The ring is page-coloured, so the dot punches a hole in the line. */
+  box-shadow: 0 0 0 3px var(--pf-bg);
 }
 
-.entry__dot--current {
-  background: var(--pf-acc);
+/* HEAD is drawn hollow, as the editor's own graph does it. */
+.commit--head .commit__dot {
+  left: 0;
+  top: 14px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--pf-acc);
+  background: radial-gradient(circle, var(--pf-acc) 0 2.5px, var(--pf-bg) 3px);
 }
+
+.commit__top {
+  position: relative;
+  padding: 10px 34px 10px 12px;
+}
+
+.commit__top:hover {
+  background: var(--ink-4);
+}
+
+.commit__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.commit__role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  font: 500 17px/1.3 var(--font-sans);
+}
+
+.commit__btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Stretches the button over the whole row, so anywhere on it is clickable. */
+.commit__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.commit__btn:focus-visible {
+  outline: none;
+}
+
+.commit__btn:focus-visible::after {
+  outline: 2px solid var(--acc-70);
+}
+
+.commit__ref {
+  padding: 2px 7px;
+  border: 1px solid var(--acc-45);
+  font: 400 11.5px/1.4 var(--font-code);
+  color: var(--pf-acc);
+  white-space: nowrap;
+}
+
+.commit__when {
+  font: 400 13px var(--font-mono);
+  color: var(--ink-70);
+}
+
+.commit__where {
+  margin-top: 5px;
+  font-size: 14.5px;
+  color: var(--ink-70);
+}
+
+/* Lifted above the stretched button, or the company link can't be clicked. */
+.commit__where a {
+  position: relative;
+  z-index: 1;
+}
+
+.commit__chev {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font: 400 17px/1.3 var(--font-mono);
+  color: var(--ink-70);
+  /* Sits over the stretched button, so let clicks fall through to it. */
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+
+.commit__chev--open {
+  transform: rotate(90deg);
+}
+
+.commit .bullets {
+  margin: 4px 0 12px 12px;
+  /* Nested in the list of roles, so browsers would switch to hollow ones. */
+  list-style: disc;
+}
+
+/* ─── Entries (education) ────────────────────────────────────────────────── */
 
 .entry__head {
   display: grid;
@@ -334,7 +418,8 @@
 }
 
 @media (max-width: 560px) {
-  .entry__head {
+  .entry__head,
+  .commit__row {
     grid-template-columns: 1fr;
     gap: 2px;
   }
@@ -510,12 +595,147 @@
   white-space: pre;
 }
 
+/* The wrapping viewer. Continuation rows hang from the line's own indent: the
+   padding moves every row in, the negative text-indent moves the first back. */
+.codelines {
+  margin-bottom: 0;
+  padding: 14px 0;
+  font: 400 13.5px/1.9 var(--font-code);
+  color: var(--ink-80);
+}
+
+.codeline {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+}
+
+.codeline__no {
+  padding-right: 18px;
+  text-align: right;
+  color: var(--ink-40);
+  user-select: none;
+}
+
+.codeline__text {
+  min-width: 0;
+  padding-left: var(--indent);
+  padding-right: 18px;
+  text-indent: calc(var(--indent) * -1);
+  white-space: pre-wrap;
+}
+
+/* A skill moves to the next row whole, unless it is wider than the row. */
+.codeline__item {
+  display: inline-block;
+  text-indent: 0;
+}
+
+@media (max-width: 560px) {
+  .codelines {
+    font-size: 13px;
+  }
+
+  .codeline {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .codeline__no {
+    padding-right: 12px;
+  }
+}
+
 .tok-str {
   color: var(--pf-acc);
 }
 
 .tok-com {
   color: var(--ink-72);
+}
+
+/* ─── Test run (achievements) ────────────────────────────────────────────── */
+/* The one place --pf-ok is allowed. */
+
+.run {
+  margin-top: 26px;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--ink-11);
+  background: var(--ink-3);
+  font: 400 14px/1.7 var(--font-code);
+  color: var(--ink-85);
+}
+
+.run__badge {
+  margin-right: 8px;
+  padding: 2px 8px;
+  background: var(--pf-ok);
+  color: var(--pf-bg);
+  font-weight: 500;
+}
+
+.run__suite {
+  margin-top: 20px;
+}
+
+.run__name {
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+}
+
+.run__tests {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run__test {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 4px 0 4px 16px;
+}
+
+.run__tick,
+.run__passed {
+  color: var(--pf-ok);
+}
+
+.run__detail {
+  font-size: 13px;
+  color: var(--ink-70);
+}
+
+.run__total {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-11);
+  font-weight: 500;
+}
+
+/* Visible by default; the animation only delays the arrival. With motion
+   turned off it never runs, and the finished list is simply there. */
+.run__test,
+.run__total {
+  animation: tick-in 0.2s ease-out backwards;
+  animation-delay: calc(var(--step) * 0.22s);
+}
+
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 560px) {
+  .run {
+    padding: 16px;
+  }
+
+  .run__test {
+    gap: 10px;
+    padding-left: 0;
+  }
 }
 
 /* ─── Pager ──────────────────────────────────────────────────────────────── */
@@ -581,18 +801,16 @@
   letter-spacing: -0.015em;
 }
 
-.stack-list--roomy {
-  gap: 28px;
-}
-
 /* Inline links that should read as text, not as links, until hovered. */
 .entry__where a,
+.commit__where a,
 .def__key a {
   color: inherit;
   text-decoration: none;
 }
 
 .entry__where a:hover,
+.commit__where a:hover,
 .def__key a:hover {
   color: var(--pf-acc);
   text-decoration: none;

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 export function PageTitle({
   children,
@@ -70,36 +70,23 @@ export function Defs({ children }: { children: ReactNode }) {
 
 /**
  * The site's workhorse row: a label column and a body, separated by hairlines.
- * `variant` only changes the label width, never the rhythm.
  */
 export function Def({
   label,
   anchor,
-  variant,
   tall = false,
   accent = false,
-  strong = false,
   children,
 }: {
   label: ReactNode;
   /** Outline target, for pages whose sections are rows rather than headings. */
   anchor?: string;
-  variant?: 'wide' | 'narrow';
   tall?: boolean;
   accent?: boolean;
-  strong?: boolean;
   children: ReactNode;
 }) {
-  const cls = ['def', variant ? `def--${variant}` : '', tall ? 'def--tall' : '']
-    .filter(Boolean)
-    .join(' ');
-  const keyCls = [
-    'def__key',
-    accent ? 'def__key--accent' : '',
-    strong ? 'def__key--strong' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const cls = tall ? 'def def--tall' : 'def';
+  const keyCls = accent ? 'def__key def__key--accent' : 'def__key';
   return (
     <div className={cls} id={anchor}>
       <div className={keyCls}>{label}</div>
@@ -138,6 +125,40 @@ export function CodeBlock({ lines }: { lines: ReactNode[] }) {
         </pre>
       </div>
     </div>
+  );
+}
+
+export interface CodeLine {
+  /** Leading spaces. Wrapped text hangs from here too. */
+  indent: number;
+  body: ReactNode;
+  /** Outline target. */
+  anchor?: string;
+}
+
+/**
+ * Code viewer that wraps long lines the way an editor's word wrap does, one
+ * number per line however many rows it takes. For content people need to read
+ * on a phone, where CodeBlock would scroll sideways.
+ */
+export function CodeLines({ lines }: { lines: CodeLine[] }) {
+  return (
+    <pre className="code codelines">
+      {lines.map((line, i) => (
+        <span className="codeline" id={line.anchor} key={i}>
+          <span className="codeline__no" aria-hidden="true">
+            {i + 1}
+          </span>
+          <span
+            className="codeline__text"
+            style={{ '--indent': `${line.indent}ch` } as CSSProperties}
+          >
+            {' '.repeat(line.indent)}
+            {line.body}
+          </span>
+        </span>
+      ))}
+    </pre>
   );
 }
 

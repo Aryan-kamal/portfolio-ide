@@ -1,3 +1,4 @@
+import { useId, useState } from 'react';
 import { COMPANIES } from '../data/links';
 import { Bullets, Lead, PageTitle, Section } from '../components/primitives';
 
@@ -77,31 +78,47 @@ const RESPONSIBILITY: Role[] = [
   },
 ];
 
-function Entry({ role, timeline }: { role: Role; timeline: boolean }) {
+/** One role, drawn as a commit. The title row toggles the details below it. */
+function Commit({ role, startOpen }: { role: Role; startOpen: boolean }) {
+  const [open, setOpen] = useState(startOpen);
+  const bodyId = useId();
   return (
-    <div className={timeline ? 'entry' : 'entry entry--plain'}>
-      {timeline ? (
-        <span
-          className={role.current ? 'entry__dot entry__dot--current' : 'entry__dot'}
-          aria-hidden="true"
-        />
-      ) : null}
-      <div className="entry__head">
-        <div className="entry__role">{role.role}</div>
-        <div className="entry__when">{role.when}</div>
+    <li className={role.current ? 'commit commit--head' : 'commit'}>
+      <span className="commit__dot" aria-hidden="true" />
+      <div className="commit__top">
+        <div className="commit__row">
+          <h3 className="commit__role">
+            <button
+              type="button"
+              className="commit__btn"
+              aria-expanded={open}
+              aria-controls={bodyId}
+              onClick={() => setOpen(!open)}
+            >
+              {role.role}
+            </button>
+            {role.current ? <span className="commit__ref">HEAD → main</span> : null}
+          </h3>
+          <div className="commit__when">{role.when}</div>
+        </div>
+        <div className="commit__where">
+          {COMPANIES[role.company] ? (
+            <a href={COMPANIES[role.company]} target="_blank" rel="noopener noreferrer">
+              {role.company}
+            </a>
+          ) : (
+            role.company
+          )}
+          {role.place ? ` · ${role.place}` : null}
+        </div>
+        <span className={open ? 'commit__chev commit__chev--open' : 'commit__chev'} aria-hidden="true">
+          ›
+        </span>
       </div>
-      <div className="entry__where">
-        {COMPANIES[role.company] ? (
-          <a href={COMPANIES[role.company]} target="_blank" rel="noopener noreferrer">
-            {role.company}
-          </a>
-        ) : (
-          role.company
-        )}
-        {role.place ? ` · ${role.place}` : null}
+      <div id={bodyId} hidden={!open}>
+        <Bullets items={role.points} />
       </div>
-      <Bullets items={role.points} />
-    </div>
+    </li>
   );
 }
 
@@ -114,20 +131,20 @@ export function Experience() {
       </Lead>
 
       <Section title="Industry experience" anchor="s-industry" gap={42}>
-        <div className="timeline">
-          <div className="timeline__spine" aria-hidden="true" />
+        <ol className="commits">
           {INDUSTRY.map((r) => (
-            <Entry key={r.role + r.company} role={r} timeline />
+            <Commit key={r.role + r.company} role={r} startOpen={r.current === true} />
           ))}
-        </div>
+        </ol>
       </Section>
 
+      {/* A section of one, so there is nothing to gain by folding it away. */}
       <Section title="Leadership" anchor="s-por" gap={46}>
-        <div className="stack-list stack-list--roomy">
+        <ol className="commits">
           {RESPONSIBILITY.map((r) => (
-            <Entry key={r.role + r.company} role={r} timeline={false} />
+            <Commit key={r.role + r.company} role={r} startOpen />
           ))}
-        </div>
+        </ol>
       </Section>
     </div>
   );
